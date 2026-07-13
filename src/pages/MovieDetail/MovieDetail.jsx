@@ -21,7 +21,8 @@ function MovieDetail() {
 
   return (
     <div>
-      <img src={imageUrl} alt={movieDetails.original_title} />
+      {movieDetails.poster_path ? <img src={imageUrl} alt={movieDetails.original_title} /> : <p>Image is not found</p>}
+
       <div>
         <h2>
           {movieDetails.original_title} ({movieDetails.release_date})
