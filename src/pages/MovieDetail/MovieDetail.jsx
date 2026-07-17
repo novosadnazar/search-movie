@@ -1,9 +1,18 @@
-import { useParams } from "react-router-dom";
+import {
+  Link,
+  NavLink,
+  Outlet,
+  useLocation,
+  useParams,
+} from "react-router-dom";
 import { getMovieDetails } from "../../services/api";
 import { useEffect, useState } from "react";
+import style from "./MovieDetails.module.css";
+import { GoArrowLeft } from "react-icons/go";
 
 function MovieDetail() {
   const [movieDetails, setMovieDetails] = useState({});
+  const location = useLocation();
 
   const { movieId } = useParams("");
   // console.log(movieId);
@@ -20,26 +29,60 @@ function MovieDetail() {
   const imageUrl = `https://image.tmdb.org/t/p/w500/${movieDetails.poster_path}`;
 
   return (
-    <div>
-      {movieDetails.poster_path ? <img src={imageUrl} alt={movieDetails.original_title} /> : <p>Image is not found</p>}
-
+    <>
+      <Link className={style.back} to={location.state || "/"}>
+        {" "}
+        <GoArrowLeft /> Go Back
+      </Link>
       <div>
-        <h2>
-          {movieDetails.original_title} ({movieDetails.release_date})
-        </h2>
-        <p>User score: {movieDetails.vote_average}</p>
-        <p>Overview</p>
-        <p>{movieDetails.overview}</p>
-        <p>Genres</p>
-        {movieDetails.genres && (
-          <ul>
-            {movieDetails.genres.map(({ name, id }) => (
-              <li key={id}>{name}</li>
-            ))}
-          </ul>
+        {movieDetails.poster_path ? (
+          <img src={imageUrl} alt={movieDetails.original_title} />
+        ) : (
+          <p>Image is not found</p>
         )}
+
+        <div>
+          <h2>
+            {movieDetails.original_title} ({movieDetails.release_date})
+          </h2>
+          <p>User score: {movieDetails.vote_average}</p>
+          <p>Overview</p>
+          <p>{movieDetails.overview}</p>
+          <p>Genres</p>
+          {movieDetails.genres && (
+            <ul>
+              {movieDetails.genres.map(({ name, id }) => (
+                <li key={id}>{name}</li>
+              ))}
+            </ul>
+          )}
+        </div>
       </div>
-    </div>
+      <h2 className={style.aditional}>Aditional Information</h2>
+      <ul>
+        <li>
+          <NavLink
+            to="cast"
+            className={({ isActive }) =>
+              isActive ? `${style.link} ${style.active}` : style.link
+            }
+          >
+            Cast
+          </NavLink>
+        </li>
+        <li>
+          <NavLink
+            to="reviews"
+            className={({ isActive }) =>
+              isActive ? `${style.link} ${style.active}` : style.link
+            }
+          >
+            Reviews
+          </NavLink>
+        </li>
+      </ul>
+      <Outlet />
+    </>
   );
 }
 
