@@ -21,3 +21,24 @@ export async function getMovieDetails(movieId) {
 
   return res.data;
 }
+
+export async function getMovieCast(movieId) {
+  const res = await axios.get(`https://api.themoviedb.org/3/movie/${movieId}/credits`, {
+    params: {
+      api_key: API_KEY,
+    },
+  })
+   return res.data.cast;
+}
+
+
+export async function getMovieReviews(movieId) {
+  const res = await axios.get(
+    `https://api.themoviedb.org/3/movie/${movieId}/reviews`,
+    {
+      params: {
+        api_key: API_KEY,
+      },
+    })
+   return res.data.results;
+}

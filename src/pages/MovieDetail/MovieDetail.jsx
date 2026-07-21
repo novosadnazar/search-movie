@@ -15,7 +15,7 @@ function MovieDetail() {
   const location = useLocation();
 
   const { movieId } = useParams("");
-  // console.log(movieId);
+
 
   useEffect(() => {
     async function fetchMovie() {
@@ -24,7 +24,7 @@ function MovieDetail() {
     }
     fetchMovie();
   }, [movieId]);
-  console.log(movieDetails.genres);
+
 
   const imageUrl = `https://image.tmdb.org/t/p/w500/${movieDetails.poster_path}`;
 

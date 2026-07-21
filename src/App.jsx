@@ -1,6 +1,6 @@
 import { Route, Routes } from "react-router-dom";
 import Home from "./pages/Home/Home";
-import Movies from "./pages/Movies/Movies";
+import Movies from "./services/Movies";
 import MovieDetail from "./pages/MovieDetail/MovieDetail";
 import Layout from "./components/Layout/Layout";
 import "./App.css";
