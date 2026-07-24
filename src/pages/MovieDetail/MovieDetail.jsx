@@ -16,7 +16,6 @@ function MovieDetail() {
 
   const { movieId } = useParams("");
 
-
   useEffect(() => {
     async function fetchMovie() {
       const data = await getMovieDetails(movieId);
@@ -25,13 +24,11 @@ function MovieDetail() {
     fetchMovie();
   }, [movieId]);
 
-
   const imageUrl = `https://image.tmdb.org/t/p/w500/${movieDetails.poster_path}`;
 
   return (
     <>
       <Link className={style.back} to={location.state || "/"}>
-        {" "}
         <GoArrowLeft /> Go Back
       </Link>
       <div>
@@ -42,11 +39,13 @@ function MovieDetail() {
         )}
 
         <div>
-          <h2>
+          <h2 className={style.title}>
             {movieDetails.original_title} ({movieDetails.release_date})
           </h2>
-          <p>User score: {movieDetails.vote_average}</p>
-          <p>Overview</p>
+          <p className={style.userScore}>
+            User score: {movieDetails.vote_average}
+          </p>
+          <p className={style.overwiewTitle}>Overview</p>
           <p>{movieDetails.overview}</p>
           <p>Genres</p>
           {movieDetails.genres && (

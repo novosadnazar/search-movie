@@ -34,3 +34,21 @@
     border: rgb(185, 181, 181);
     box-shadow: inset;
 }
+
+
+.title {
+  font-size: 40px;
+  margin-top: 10px;
+  margin-bottom: 10px;
+}
+
+.userScore {
+  color: rgb(169, 0, 0);
+  font-size: 20px;
+}
+
+.overwiewTitle {
+  font-size: 25px;
+  color: rgb(0, 89, 53);
+}
+

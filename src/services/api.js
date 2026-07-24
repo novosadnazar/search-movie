@@ -23,14 +23,16 @@ export async function getMovieDetails(movieId) {
 }
 
 export async function getMovieCast(movieId) {
-  const res = await axios.get(`https://api.themoviedb.org/3/movie/${movieId}/credits`, {
-    params: {
-      api_key: API_KEY,
+  const res = await axios.get(
+    `https://api.themoviedb.org/3/movie/${movieId}/credits`,
+    {
+      params: {
+        api_key: API_KEY,
+      },
     },
-  })
-   return res.data.cast;
+  );
+  return res.data.cast;
 }
-
 
 export async function getMovieReviews(movieId) {
   const res = await axios.get(
@@ -39,6 +41,17 @@ export async function getMovieReviews(movieId) {
       params: {
         api_key: API_KEY,
       },
-    })
-   return res.data.results;
+    },
+  );
+  return res.data.results;
+}
+
+export async function getMovieSearch(query) {
+  const res = await axios.get(`https://api.themoviedb.org/3/search/movie`, {
+    params: {
+      api_key: API_KEY,
+      query: query
+    },
+  });
+  return res.data.results
 }
