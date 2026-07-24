@@ -46,12 +46,12 @@ function MovieDetail() {
             User score: {movieDetails.vote_average}
           </p>
           <p className={style.overwiewTitle}>Overview</p>
-          <p>{movieDetails.overview}</p>
-          <p>Genres</p>
+          <p className={style.description}>{movieDetails.overview}</p>
+          <p className={style.genre}>Genres</p>
           {movieDetails.genres && (
-            <ul>
+            <ul className={style.movie_list}>
               {movieDetails.genres.map(({ name, id }) => (
-                <li key={id}>{name}</li>
+                <li key={id} className={style.movie_item}>{name}</li>
               ))}
             </ul>
           )}

@@ -1,5 +1,6 @@
 import axios from "axios";
-const API_KEY = "db49be3e69dd9bff6de58b5f8a0e3a4d";
+const API_KEY = import.meta.env.VITE_API_KEY;
+
 
 axios.defaults.baseURL = "https://api.themoviedb.org/3/";
 
